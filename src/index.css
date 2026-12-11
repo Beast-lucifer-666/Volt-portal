@@ -73,11 +73,19 @@ code {
   color: var(--accent);
 }
 
+.brand-logo {
+  width: 34px;
+  height: 34px;
+  border-radius: 0.5rem;
+  object-fit: cover;
+}
+
 .brand-title {
   display: block;
-  font-weight: 700;
-  font-size: 1rem;
-  line-height: 1.2;
+  font-weight: 800;
+  font-size: 1.15rem;
+  letter-spacing: 0.04em;
+  line-height: 1.15;
 }
 
 .brand-sub {
@@ -193,13 +201,39 @@ code {
   margin-bottom: 0.75rem;
 }
 
-.hero-text h1 {
-  margin: 0 0 0.75rem;
-  font-size: clamp(1.6rem, 3vw, 2.2rem);
-  line-height: 1.2;
+.hero-brand {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  margin-bottom: 1.1rem;
 }
 
-.hero-text p {
+.hero-logo {
+  width: 72px;
+  height: 72px;
+  border-radius: 1rem;
+  object-fit: cover;
+  flex-shrink: 0;
+  box-shadow: 0 0 24px rgba(34, 197, 94, 0.25);
+}
+
+.hero-volt-title {
+  margin: 0;
+  font-size: clamp(2.5rem, 5vw, 3.6rem);
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  color: #ffffff;
+}
+
+.hero-subtitle {
+  margin: 0.35rem 0 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.hero-desc {
   margin: 0;
   color: var(--text-muted);
   font-size: 1rem;

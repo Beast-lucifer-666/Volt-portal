@@ -79,10 +79,14 @@ export default function App() {
       <header className="topbar">
         <div className="container topbar-inner">
           <div className="brand">
-            <Zap size={22} className="brand-icon" />
+            <img
+              src={`${import.meta.env.BASE_URL}volt-logo.png`}
+              alt="Volt logo"
+              className="brand-logo"
+            />
             <div>
-              <span className="brand-title">Volt</span>
-              <span className="brand-sub">ESP32 Customer Manual, Firmware &amp; App</span>
+              <span className="brand-title">VOLT</span>
+              <span className="brand-sub">Smart Energy &amp; Firmware Hub</span>
             </div>
           </div>
           <nav className="nav-links">
@@ -107,13 +111,26 @@ export default function App() {
         {/* Hero & Live GitHub Firmware Download */}
         <section id="firmware" className="hero-card">
           <div className="hero-text">
-            <span className="pill">Volt Official Customer Portal</span>
-            <h1>Volt Setup, Firmware &amp; App Portal</h1>
-            <p>
-              Monitor and control your Volt smart energy device from anywhere.
-              Download the latest ESP32 firmware (<code>.bin</code>) and Volt
-              Android app (<code>.apk</code>) directly from GitHub Releases, or
-              follow the step-by-step setup manual below.
+            <div className="hero-brand">
+              <img
+                src={`${import.meta.env.BASE_URL}volt-logo.png`}
+                alt="Volt logo"
+                className="hero-logo"
+              />
+              <div>
+                <h1 className="hero-volt-title">VOLT</h1>
+                <p className="hero-subtitle">
+                  Smart Home Energy Monitoring, Firmware &amp; Setup Guide
+                </p>
+              </div>
+            </div>
+            <p className="hero-desc">
+              Track live voltage, current, and power consumption, control home
+              appliances remotely, and monitor energy analytics and safety alerts
+              through Firebase real-time sync—on both the{' '}
+              <strong>Volt Android App</strong> and <strong>Volt Web</strong>.
+              Download the latest ESP32 firmware (<code>.bin</code>) and app (
+              <code>.apk</code>) below, or follow the setup manual.
             </p>
             <div className="hero-actions">
               <a
