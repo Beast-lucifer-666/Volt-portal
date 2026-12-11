@@ -312,7 +312,7 @@ export default function App() {
             <div className="card-header">
               <span className="step-num">2</span>
               <Lock size={20} />
-              <h2>Portal login</h2>
+              <h2>Portal login for ESP32</h2>
             </div>
             <p className="card-intro">When prompted, enter:</p>
             <div className="cred-grid">
