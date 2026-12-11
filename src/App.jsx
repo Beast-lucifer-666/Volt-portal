@@ -335,10 +335,6 @@ export default function App() {
               </li>
               <li>The ESP32 will connect to the selected network.</li>
             </ol>
-            <div className="note-box">
-              The saved Wi‑Fi details remain stored in the ESP32. Re-uploading
-              firmware is not required when changing Wi‑Fi.
-            </div>
           </section>
 
           {/* 4. Change Wi-Fi later */}
@@ -372,12 +368,11 @@ export default function App() {
             <div className="card-header">
               <span className="step-num">5</span>
               <Download size={20} />
-              <h2>Firmware update from a phone</h2>
+              <h2>Firmware update</h2>
             </div>
             <ol className="step-list two-col">
               <li>
-                Connect your phone to <code>ESP32-Setup</code>, or connect to the
-                same Wi‑Fi network as the ESP32.
+                Connect your phone to <code>ESP32-Setup</code>.
               </li>
               <li>Open the ESP32 portal.</li>
               <li>Log in.</li>
@@ -479,11 +474,10 @@ export default function App() {
             <div className="card-header">
               <span className="step-num">7</span>
               <Activity size={20} />
-              <h2>Connection test</h2>
+              <h2>Info</h2>
             </div>
             <p className="card-intro">
-              Open the portal and select <strong>Connection Test</strong>. It
-              reports:
+              Open the portal and select <strong>Info</strong>. It reports:
             </p>
             <ul className="check-list">
               <li>
@@ -493,10 +487,7 @@ export default function App() {
                 <CheckCircle2 size={16} /> ESP32 IP address
               </li>
               <li>
-                <CheckCircle2 size={16} /> Gateway reachability
-              </li>
-              <li>
-                <CheckCircle2 size={16} /> Internet latency
+                <CheckCircle2 size={16} /> Temperature
               </li>
             </ul>
           </section>
@@ -551,9 +542,6 @@ export default function App() {
               <li>Keep the ESP32 powered during firmware updates.</li>
               <li>
                 Do not disconnect power while the update percentage is running.
-              </li>
-              <li>
-                Do not share the <code>.ino</code> source code with customers.
               </li>
               <li>
                 If the portal cannot be opened, reconnect the phone to{' '}
