@@ -57,12 +57,17 @@ function normalizeRelease(release, owner, repo) {
   const binAssets = assets.filter((asset) =>
     asset.name?.toLowerCase().endsWith('.bin')
   );
+  const apkAssets = assets.filter((asset) =>
+    asset.name?.toLowerCase().endsWith('.apk')
+  );
 
   // Prefer oled_video.ino.bin if present, otherwise the first .bin asset
   const primaryAsset =
     binAssets.find((a) => a.name.toLowerCase() === 'oled_video.ino.bin') ||
     binAssets[0] ||
     null;
+
+  const apkAsset = apkAssets[0] || null;
 
   return {
     tagName: release.tag_name || 'Unknown',
@@ -72,5 +77,6 @@ function normalizeRelease(release, owner, repo) {
     body: release.body || '',
     primaryAsset,
     binAssets,
+    apkAsset,
   };
 }

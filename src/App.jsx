@@ -13,6 +13,8 @@ import {
   Smartphone,
   Cpu,
   CheckCircle2,
+  Globe,
+  Zap,
 } from 'lucide-react';
 import { fetchLatestFirmware, formatBytes } from './services/githubRelease';
 
@@ -77,18 +79,26 @@ export default function App() {
       <header className="topbar">
         <div className="container topbar-inner">
           <div className="brand">
-            <Cpu size={22} className="brand-icon" />
+            <Zap size={22} className="brand-icon" />
             <div>
-              <span className="brand-title">Smart Energy Processor</span>
-              <span className="brand-sub">ESP32 Customer Manual &amp; Firmware</span>
+              <span className="brand-title">Volt</span>
+              <span className="brand-sub">ESP32 Customer Manual, Firmware &amp; App</span>
             </div>
           </div>
           <nav className="nav-links">
-            <a href="#firmware">Firmware</a>
+            <a href="#firmware">Downloads</a>
             <a href="#setup-portal">Setup</a>
             <a href="#ota-update">Update</a>
             <a href="#oled-symbols">OLED</a>
             <a href="#safety">Safety</a>
+            <a
+              href="https://beast-lucifer-666.github.io/Volt-web/"
+              target="_blank"
+              rel="noreferrer"
+              className="nav-cta"
+            >
+              Volt Web <ExternalLink size={13} />
+            </a>
           </nav>
         </div>
       </header>
@@ -97,19 +107,32 @@ export default function App() {
         {/* Hero & Live GitHub Firmware Download */}
         <section id="firmware" className="hero-card">
           <div className="hero-text">
-            <span className="pill">Official Customer Portal</span>
-            <h1>ESP32 Setup &amp; Firmware Update Manual</h1>
+            <span className="pill">Volt Official Customer Portal</span>
+            <h1>Volt Setup, Firmware &amp; App Portal</h1>
             <p>
-              Follow the step-by-step guide below to connect your ESP32 device to
-              Wi‑Fi, understand OLED status indicators, and update firmware safely
-              from your phone.
+              Monitor and control your Volt smart energy device from anywhere.
+              Download the latest ESP32 firmware (<code>.bin</code>) and Volt
+              Android app (<code>.apk</code>) directly from GitHub Releases, or
+              follow the step-by-step setup manual below.
             </p>
+            <div className="hero-actions">
+              <a
+                href="https://beast-lucifer-666.github.io/Volt-web/"
+                target="_blank"
+                rel="noreferrer"
+                className="web-btn"
+              >
+                <Globe size={18} />
+                Open Volt Web Dashboard
+                <ExternalLink size={15} />
+              </a>
+            </div>
           </div>
 
           <div className="firmware-box">
             <div className="firmware-box-header">
               <div>
-                <h2>Latest Firmware Release</h2>
+                <h2>Latest Volt Release</h2>
                 <p className="repo-label">
                   Source: <code>Beast-lucifer-666/Volt-v1</code>
                 </p>
@@ -127,7 +150,7 @@ export default function App() {
 
             {loading && (
               <div className="firmware-state">
-                Checking GitHub Releases for the latest <code>.bin</code> firmware...
+                Checking GitHub Releases for the latest firmware &amp; APK...
               </div>
             )}
 
@@ -164,7 +187,7 @@ export default function App() {
                       <div>
                         <div className="asset-name">{release.primaryAsset.name}</div>
                         <div className="asset-size">
-                          {formatBytes(release.primaryAsset.size)}
+                          ESP32 Firmware &bull; {formatBytes(release.primaryAsset.size)}
                         </div>
                       </div>
                     </div>
@@ -186,6 +209,31 @@ export default function App() {
                         Check the release page on GitHub for available assets.
                       </p>
                     </div>
+                  </div>
+                )}
+
+                {release.apkAsset ? (
+                  <div className="apk-section">
+                    <div className="asset-info">
+                      <div>
+                        <div className="asset-name">{release.apkAsset.name}</div>
+                        <div className="asset-size">
+                          Volt Android App &bull; {formatBytes(release.apkAsset.size)}
+                        </div>
+                      </div>
+                    </div>
+
+                    <a
+                      href={release.apkAsset.browser_download_url}
+                      className="download-btn apk-btn"
+                    >
+                      <Smartphone size={18} />
+                      Download Volt App (.apk)
+                    </a>
+                  </div>
+                ) : (
+                  <div className="apk-missing">
+                    No <code>.apk</code> attached to {release.tagName} yet.
                   </div>
                 )}
 
@@ -502,7 +550,15 @@ export default function App() {
 
       <footer className="footer">
         <div className="container">
-          Smart Energy Processor &bull; Firmware fetched directly from{' '}
+          Volt &bull;{' '}
+          <a
+            href="https://beast-lucifer-666.github.io/Volt-web/"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Volt Web Dashboard
+          </a>{' '}
+          &bull; Firmware &amp; APK fetched from{' '}
           <a
             href="https://github.com/Beast-lucifer-666/Volt-v1/releases"
             target="_blank"
