@@ -514,7 +514,7 @@ export default function App() {
             </p>
             <ul className="bullet-list">
               <li>
-                If the voltage falls to <strong>160 V or below</strong>, all
+                If the voltage falls to <strong>185 V or below</strong>, all
                 relays switch OFF automatically.
               </li>
               <li>
@@ -522,11 +522,11 @@ export default function App() {
               </li>
               <li>
                 Firebase relay commands cannot turn the relays ON while voltage
-                is 160 V or below.
+                is 185 V or below.
               </li>
               <li>
                 The relays become available again when the voltage rises above
-                160 V.
+                185 V.
               </li>
               <li>
                 If no valid voltage is received for 5 seconds, the ESP32 reports{' '}
@@ -535,7 +535,7 @@ export default function App() {
               </li>
               <li>
                 The safety lockout remains active until a valid voltage above
-                160 V is detected.
+                185 V is detected.
               </li>
             </ul>
           </section>
