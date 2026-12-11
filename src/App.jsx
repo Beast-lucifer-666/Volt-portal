@@ -66,6 +66,16 @@ export default function App() {
     loadRelease();
   }, []);
 
+  useEffect(() => {
+    const prevent = (e) => e.preventDefault();
+    document.addEventListener('contextmenu', prevent);
+    document.addEventListener('selectstart', prevent);
+    return () => {
+      document.removeEventListener('contextmenu', prevent);
+      document.removeEventListener('selectstart', prevent);
+    };
+  }, []);
+
   const formattedDate = release?.publishedAt
     ? new Date(release.publishedAt).toLocaleDateString(undefined, {
         year: 'numeric',
