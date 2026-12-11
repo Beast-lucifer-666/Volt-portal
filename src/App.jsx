@@ -80,7 +80,7 @@ export default function App() {
         <div className="container topbar-inner">
           <div className="brand">
             <img
-              src={`${import.meta.env.BASE_URL}volt-logo.png`}
+              src={`${import.meta.env.BASE_URL}volt-logo.svg`}
               alt="Volt logo"
               className="brand-logo"
             />
@@ -113,7 +113,7 @@ export default function App() {
           <div className="hero-text">
             <div className="hero-brand">
               <img
-                src={`${import.meta.env.BASE_URL}volt-logo.png`}
+                src={`${import.meta.env.BASE_URL}volt-logo.svg`}
                 alt="Volt logo"
                 className="hero-logo"
               />
